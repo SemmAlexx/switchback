@@ -1,0 +1,28 @@
+{
+  "name": "switchback-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "build": "vite build",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "svelte": "5.60.2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tsconfig/svelte": "5.0.9",
+    "svelte-check": "4.7.9",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "@playwright/test": "1.64.1",
+    "prettier": "3.10.2",
+    "prettier-plugin-svelte": "4.2.0"
+  },
+  "engines": {
+    "node": ">=26",
+    "npm": ">=11"
+  }
+}

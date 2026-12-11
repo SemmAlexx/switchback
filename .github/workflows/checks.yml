@@ -1,0 +1,43 @@
+name: PostgreSQL and browser checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SWITCHBACK_CONFIG: .switchback/config.json
+      SWITCHBACK_TEST_CONFIG: .switchback/config.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13.7'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.7.0'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install --require-hashes -r requirements-dev.lock
+      - run: .venv/bin/python scripts/ci_postgres.py start
+      - run: mvn -B test package
+      - run: npm ci --ignore-scripts
+        working-directory: frontend
+      - run: npm run check && npm run build && npx prettier --check src tests playwright.config.ts vite.config.ts svelte.config.js
+        working-directory: frontend
+      - run: node scripts/build-showcase.mjs
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:e2e
+        working-directory: frontend
+      - if: always()
+        run: .venv/bin/python scripts/ci_postgres.py stop

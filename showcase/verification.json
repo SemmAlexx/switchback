@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "runtime": {
+    "scope": "owned_local_synthetic_workspace",
+    "name": "Switchback",
+    "database": "PostgreSQL 19.0 (Postgres.app)",
+    "version": "1.0.0",
+    "ready": true
+  },
+  "checks": [
+    "actual_postgresql_19_and_owned_scope",
+    "actual_snapshot_backup_forward_reverse_and_independent_restore",
+    "rehearsal_preserves_owned_target",
+    "actual_downloadable_pg_dump_archive_matches_sha256",
+    "metadata_export_excludes_both_generated_passwords_and_private_paths",
+    "actual_runbook_download",
+    "stale_review_refused",
+    "wrong_target_confirmation_refused",
+    "actual_apply_and_one_durable_stamp",
+    "actual_reverse_restores_original_target",
+    "bad_backfill_rejected_with_rolled_back_transaction",
+    "incomplete_reversal_detected_by_full_fingerprint",
+    "actual_source_drift_blocks_review",
+    "before_commit_visibility_matches_the_real_boundary",
+    "before_commit_concurrent_operation_blocked",
+    "before_commit_real_sigkill_recovers_as_uncertain",
+    "before_commit_uncertain_operation_not_reexecuted",
+    "before_commit_reconciles_actual_stamp_without_replay",
+    "before_commit_counter_and_stamp_remain_exact",
+    "pre_commit_actual_transaction_rolled_back_to_recorded_baseline",
+    "after_commit_visibility_matches_the_real_boundary",
+    "after_commit_concurrent_operation_blocked",
+    "after_commit_real_sigkill_recovers_as_uncertain",
+    "after_commit_uncertain_operation_not_reexecuted",
+    "after_commit_reconciles_actual_stamp_without_replay",
+    "after_commit_counter_and_stamp_remain_exact",
+    "completed_receipt_unchanged_across_multiple_jvm_restarts"
+  ],
+  "nativeCheckCount": 27,
+  "crashCases": [
+    {
+      "position": "before",
+      "runId": "run_65691ca8336d482984aa001b11074606",
+      "operationId": "op_df1c05369e8d466cbeced92d39393594",
+      "state": "not_applied",
+      "stampCount": 0
+    },
+    {
+      "position": "after",
+      "runId": "run_7a458e407105428caa79a188bdeb8f9b",
+      "operationId": "op_71a78bbe41da4f1ba96d10e81173b0ef",
+      "state": "applied",
+      "stampCount": 1
+    }
+  ],
+  "guardResponses": [
+    {
+      "check": "stale_review",
+      "httpStatus": 409,
+      "code": "review_state",
+      "observedAt": 1797023065.5946398
+    },
+    {
+      "check": "wrong_target",
+      "httpStatus": 422,
+      "code": "target_confirmation",
+      "observedAt": 1797023065.609819
+    },
+    {
+      "check": "source_drift",
+      "httpStatus": 409,
+      "code": "source_changed",
+      "observedAt": 1797023066.8184829
+    },
+    {
+      "check": "before_commit_busy",
+      "httpStatus": 409,
+      "code": "source_busy",
+      "observedAt": 1797023068.9015172
+    },
+    {
+      "check": "after_commit_busy",
+      "httpStatus": 409,
+      "code": "source_busy",
+      "observedAt": 1797023071.70943
+    }
+  ],
+  "defaultRunId": "run_7a458e407105428caa79a188bdeb8f9b",
+  "usesActualPostgres": true,
+  "usesMockDatabase": false,
+  "boundary": "Controlled original synthetic local data, application-schema logical dump/restore and a bounded trusted SQL contract; no production or compliance claim."
+}

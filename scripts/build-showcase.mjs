@@ -1,0 +1,13 @@
+import {execFileSync} from 'node:child_process';
+import {cpSync,readFileSync,writeFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const output=resolve(root,'.artifacts/showcase-site');
+const snapshot=JSON.parse(readFileSync(resolve(root,'showcase/snapshot.json'),'utf8'));
+if(!snapshot.curation.readOnly||!snapshot.workspace.runtime.database.startsWith('PostgreSQL 19.'))throw Error('Expected curated real PostgreSQL evidence.');
+execFileSync('npm',['run','build','--','--base','./','--outDir',output],{cwd:resolve(root,'frontend'),env:{...process.env,VITE_PUBLIC_SHOWCASE:'true'},stdio:'inherit'});
+cpSync(resolve(root,'showcase'),output,{recursive:true});
+for(const name of ['LICENSE','THIRD_PARTY_NOTICES.txt'])cpSync(resolve(root,name),resolve(output,name));
+writeFileSync(resolve(output,'.nojekyll'),'');
+console.log('Built read-only native evidence. No database or private backup is hosted.');

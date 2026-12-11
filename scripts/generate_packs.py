@@ -1,0 +1,19 @@
+"""Original trusted synthetic SQL examples; no customer schema or data."""
+import copy
+import json
+from pathlib import Path
+root=Path(__file__).resolve().parent.parent
+base={'id':'','revision':1,'name':'Decimal amounts → minor units','summary':'Expand a synthetic order table, backfill exact integer minor units, validate parity and expose a v2 read view while preserving the old amount column. Tests reversal and independent restore.','steps':[
+ {'file':'001_expand.sql','label':'Expand without removing the old amount','up':'ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;','down':'ALTER TABLE app.orders DROP COLUMN amount_minor;\nUPDATE app.settings SET execution_count = execution_count - 1 WHERE id = 1;'},
+ {'file':'002_backfill.sql','label':'Backfill exact minor units','up':'UPDATE app.orders SET amount_minor = (amount * 100)::bigint;','down':'UPDATE app.orders SET amount_minor = NULL;'},
+ {'file':'003_validate.sql','label':'Validate parity and require a value','up':'ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;','down':'ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;'},
+ {'file':'004_index.sql','label':'Create a transactional lookup index','up':"CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",'down':'DROP INDEX app.orders_status_minor_idx;'},
+ {'file':'005_contract.sql','label':'Expose the v2 read contract','up':'CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;','down':'DROP VIEW app.order_totals_v2;'}],
+ 'baselineChecks':[{'label':'All 240 synthetic orders remain','sql':'SELECT count(*)::text FROM app.orders','expected':'240'},{'label':'Non-idempotent execution counter is zero','sql':'SELECT execution_count::text FROM app.settings WHERE id=1','expected':'0'},{'label':'Every legacy amount is a nonnegative whole cent','sql':'SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)','expected':'0'}],
+ 'forwardChecks':[{'label':'All 240 synthetic orders remain','sql':'SELECT count(*)::text FROM app.orders','expected':'240'},{'label':'Every minor-unit amount equals the legacy value','sql':'SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100','expected':'0'},{'label':'The forward scripts executed exactly once','sql':'SELECT execution_count::text FROM app.settings WHERE id=1','expected':'1'},{'label':'The v2 view exposes all records','sql':'SELECT count(*)::text FROM app.order_totals_v2','expected':'240'}]}
+(root/'packs/01-minor-units.json').write_text(json.dumps(base,indent=2)+'\n')
+broken=copy.deepcopy(base);broken['name']='Incorrect backfill — caught by data parity';broken['summary']='A deliberately incorrect trusted example rounds every value down to whole dollars. The rehearsal must reject it and preserve the original target.';broken['steps'][1]['up']='UPDATE app.orders SET amount_minor = trunc(amount) * 100;'
+(root/'packs/02-broken-backfill.json').write_text(json.dumps(broken,indent=2)+'\n')
+reverse=copy.deepcopy(base);reverse['name']='Incomplete reversal — caught by fingerprints';reverse['summary']='The forward SQL is correct, but reversal leaves its execution counter changed. The rollback proof must fail even when selected baseline row counts still match.';reverse['baselineChecks']=[x for x in reverse['baselineChecks'] if 'counter' not in x['label']]
+reverse['steps'][0]['down']='ALTER TABLE app.orders DROP COLUMN amount_minor;'
+(root/'packs/03-broken-reversal.json').write_text(json.dumps(reverse,indent=2)+'\n')

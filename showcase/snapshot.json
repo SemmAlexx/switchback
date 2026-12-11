@@ -1,0 +1,4444 @@
+{
+  "workspace": {
+    "runtime": {
+      "scope": "owned_local_synthetic_workspace",
+      "name": "Switchback",
+      "database": "PostgreSQL 19.0 (Postgres.app)",
+      "version": "1.0.0",
+      "ready": true
+    },
+    "runs": [
+      {
+        "applied": {
+          "schemaHash": "8891b00c4599fb9f3084ebd9fd4e132c525523ba968ea3e8454864ebf288a83b",
+          "dataHash": "b4d8a9f537f42f372582012c1fbced6cb6ee0c3dd8c9e243fd4ba6a80a558318",
+          "combined": "4b366e308ae80887ad9096b76bc6412b929728169b08352a96d882dcc84ff0d0",
+          "relations": [
+            {
+              "kind": "view",
+              "name": "order_totals_v2",
+              "rows": 0,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "baseline": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "cancellationRequested": false,
+        "createdAt": "2026-12-11T21:04:31.035565Z",
+        "dumpSha256": "86415622dfc53aa6d5f8e3cdb667bd51a45a9d33f9f18573adad6d899418e326",
+        "endedAt": "2026-12-11T21:04:32.699716Z",
+        "events": [
+          {
+            "phase": "baseline",
+            "label": "Observe the exact source snapshot",
+            "state": "observed",
+            "durationMs": 13.033584,
+            "at": "2026-12-11T21:04:31.056193Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Source rows and catalog definitions observed in one repeatable-read snapshot."
+          },
+          {
+            "phase": "backup",
+            "label": "Create application-schema logical backup",
+            "state": "passed",
+            "durationMs": 32.97975,
+            "at": "2026-12-11T21:04:31.107430Z",
+            "checks": [],
+            "detail": "6249 bytes; SHA-256 recorded. Exported snapshot ties the dump to the baseline fingerprint."
+          },
+          {
+            "phase": "restore",
+            "label": "Restore an isolated candidate",
+            "state": "passed",
+            "durationMs": 64.859708,
+            "at": "2026-12-11T21:04:31.184175Z",
+            "checks": [],
+            "detail": "Independent pg_restore completed; schema and data match the baseline."
+          },
+          {
+            "phase": "forward",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 1.040375,
+            "at": "2026-12-11T21:04:31.201520Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.516,
+            "at": "2026-12-11T21:04:31.211793Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 1.071791,
+            "at": "2026-12-11T21:04:31.221269Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 1.023916,
+            "at": "2026-12-11T21:04:31.230771Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.728292,
+            "at": "2026-12-11T21:04:31.240420Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "Observe forward assertions",
+            "state": "observed",
+            "durationMs": 59.419958,
+            "at": "2026-12-11T21:04:31.252099Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every minor-unit amount equals the legacy value",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "The forward scripts executed exactly once",
+                "expected": "1",
+                "actual": "1",
+                "passed": true
+              },
+              {
+                "label": "The v2 view exposes all records",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "forward",
+            "label": "Commit the forward rehearsal",
+            "state": "passed",
+            "durationMs": 68.033208,
+            "at": "2026-12-11T21:04:31.260713Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.460583,
+            "at": "2026-12-11T21:04:31.275364Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.198583,
+            "at": "2026-12-11T21:04:31.283298Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.446333,
+            "at": "2026-12-11T21:04:31.291683Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.223917,
+            "at": "2026-12-11T21:04:31.300911Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.646875,
+            "at": "2026-12-11T21:04:31.310485Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "Observe reverse assertions",
+            "state": "observed",
+            "durationMs": 50.891625,
+            "at": "2026-12-11T21:04:31.319207Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "Commit the reverse rehearsal",
+            "state": "passed",
+            "durationMs": 59.44625,
+            "at": "2026-12-11T21:04:31.327761Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "recovery",
+            "label": "Independently verify the original backup again",
+            "state": "passed",
+            "durationMs": 64.260083,
+            "at": "2026-12-11T21:04:31.399777Z",
+            "checks": [],
+            "detail": "A second fresh database matches the recorded baseline schema and rows."
+          },
+          {
+            "phase": "target-apply",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.434583,
+            "at": "2026-12-11T21:04:31.624707Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.216,
+            "at": "2026-12-11T21:04:31.633179Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.939541,
+            "at": "2026-12-11T21:04:31.642687Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 1.077708,
+            "at": "2026-12-11T21:04:31.651910Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.708583,
+            "at": "2026-12-11T21:04:31.660166Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-transaction",
+            "label": "Observe target changes before commit",
+            "state": "observed",
+            "durationMs": 56.971375,
+            "at": "2026-12-11T21:04:31.668997Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every minor-unit amount equals the legacy value",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "The forward scripts executed exactly once",
+                "expected": "1",
+                "actual": "1",
+                "passed": true
+              },
+              {
+                "label": "The v2 view exposes all records",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              }
+            ],
+            "detail": "Transaction stamp and schema changes are still uncommitted at this observation."
+          },
+          {
+            "phase": "reconciliation",
+            "label": "Inspect the durable target transaction stamp",
+            "state": "passed",
+            "durationMs": 28.19625,
+            "at": "2026-12-11T21:04:32.699736Z",
+            "checks": [],
+            "detail": "Reconciled from the matching durable transaction stamp. No SQL was repeated. Current target matches that committed observation."
+          }
+        ],
+        "forward": {
+          "schemaHash": "8891b00c4599fb9f3084ebd9fd4e132c525523ba968ea3e8454864ebf288a83b",
+          "dataHash": "b4d8a9f537f42f372582012c1fbced6cb6ee0c3dd8c9e243fd4ba6a80a558318",
+          "combined": "4b366e308ae80887ad9096b76bc6412b929728169b08352a96d882dcc84ff0d0",
+          "relations": [
+            {
+              "kind": "view",
+              "name": "order_totals_v2",
+              "rows": 0,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "id": "run_7a458e407105428caa79a188bdeb8f9b",
+        "operationId": "op_71a78bbe41da4f1ba96d10e81173b0ef",
+        "operationKind": "apply",
+        "pack": {
+          "id": "pack_8f9a28771c3442ebb6dd69b83d5fbcdb",
+          "name": "Decimal amounts \u2192 minor units",
+          "summary": "Expand a synthetic order table, backfill exact integer minor units, validate parity and expose a v2 read view while preserving the old amount column. Tests reversal and independent restore.",
+          "revision": 1,
+          "steps": [
+            {
+              "file": "001_expand.sql",
+              "label": "Expand without removing the old amount",
+              "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+              "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;\nUPDATE app.settings SET execution_count = execution_count - 1 WHERE id = 1;"
+            },
+            {
+              "file": "002_backfill.sql",
+              "label": "Backfill exact minor units",
+              "up": "UPDATE app.orders SET amount_minor = (amount * 100)::bigint;",
+              "down": "UPDATE app.orders SET amount_minor = NULL;"
+            },
+            {
+              "file": "003_validate.sql",
+              "label": "Validate parity and require a value",
+              "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+              "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+            },
+            {
+              "file": "004_index.sql",
+              "label": "Create a transactional lookup index",
+              "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+              "down": "DROP INDEX app.orders_status_minor_idx;"
+            },
+            {
+              "file": "005_contract.sql",
+              "label": "Expose the v2 read contract",
+              "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+              "down": "DROP VIEW app.order_totals_v2;"
+            }
+          ],
+          "baselineChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Non-idempotent execution counter is zero",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "0"
+            },
+            {
+              "label": "Every legacy amount is a nonnegative whole cent",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+              "expected": "0"
+            }
+          ],
+          "forwardChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Every minor-unit amount equals the legacy value",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+              "expected": "0"
+            },
+            {
+              "label": "The forward scripts executed exactly once",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "1"
+            },
+            {
+              "label": "The v2 view exposes all records",
+              "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+              "expected": "240"
+            }
+          ]
+        },
+        "packHash": "acce9d8ada4cfbb466976f9a357012f89ed5e0c6dd5136cbc73e231deca53b4d",
+        "phase": "reconciliation",
+        "reason": "Reconciled from the matching durable transaction stamp. No SQL was repeated. Current target matches that committed observation.",
+        "restored": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reversed": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reviewNote": "Inspected the native SQL, explicit assertions, exact reversal and independent restore.",
+        "reviewedAt": "2026-12-11T21:04:31.570205Z",
+        "sourceId": "src_d752586a34b24ebd82c94ae10484dd4d",
+        "sourceName": "Commit boundary \u2014 after",
+        "state": "applied",
+        "version": 30
+      },
+      {
+        "applied": {
+          "schemaHash": "8891b00c4599fb9f3084ebd9fd4e132c525523ba968ea3e8454864ebf288a83b",
+          "dataHash": "b4d8a9f537f42f372582012c1fbced6cb6ee0c3dd8c9e243fd4ba6a80a558318",
+          "combined": "4b366e308ae80887ad9096b76bc6412b929728169b08352a96d882dcc84ff0d0",
+          "relations": [
+            {
+              "kind": "view",
+              "name": "order_totals_v2",
+              "rows": 0,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "baseline": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "cancellationRequested": false,
+        "createdAt": "2026-12-11T21:04:28.171158Z",
+        "dumpSha256": "ba579a7ea5dfb51bcefaafeb272aff80d2cb057444e27defde392a84a0d0a2c9",
+        "endedAt": "2026-12-11T21:04:29.948130Z",
+        "events": [
+          {
+            "phase": "baseline",
+            "label": "Observe the exact source snapshot",
+            "state": "observed",
+            "durationMs": 14.278,
+            "at": "2026-12-11T21:04:28.193235Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Source rows and catalog definitions observed in one repeatable-read snapshot."
+          },
+          {
+            "phase": "backup",
+            "label": "Create application-schema logical backup",
+            "state": "passed",
+            "durationMs": 35.192875,
+            "at": "2026-12-11T21:04:28.243766Z",
+            "checks": [],
+            "detail": "6249 bytes; SHA-256 recorded. Exported snapshot ties the dump to the baseline fingerprint."
+          },
+          {
+            "phase": "restore",
+            "label": "Restore an isolated candidate",
+            "state": "passed",
+            "durationMs": 78.449125,
+            "at": "2026-12-11T21:04:28.336722Z",
+            "checks": [],
+            "detail": "Independent pg_restore completed; schema and data match the baseline."
+          },
+          {
+            "phase": "forward",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.863458,
+            "at": "2026-12-11T21:04:28.353082Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.409167,
+            "at": "2026-12-11T21:04:28.362186Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 1.063541,
+            "at": "2026-12-11T21:04:28.372265Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.95225,
+            "at": "2026-12-11T21:04:28.381922Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.591917,
+            "at": "2026-12-11T21:04:28.390780Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "Observe forward assertions",
+            "state": "observed",
+            "durationMs": 57.339875,
+            "at": "2026-12-11T21:04:28.402741Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every minor-unit amount equals the legacy value",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "The forward scripts executed exactly once",
+                "expected": "1",
+                "actual": "1",
+                "passed": true
+              },
+              {
+                "label": "The v2 view exposes all records",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "forward",
+            "label": "Commit the forward rehearsal",
+            "state": "passed",
+            "durationMs": 66.395166,
+            "at": "2026-12-11T21:04:28.411796Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.489333,
+            "at": "2026-12-11T21:04:28.426515Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.238042,
+            "at": "2026-12-11T21:04:28.435478Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.395458,
+            "at": "2026-12-11T21:04:28.443839Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.148916,
+            "at": "2026-12-11T21:04:28.452587Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.684875,
+            "at": "2026-12-11T21:04:28.460934Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "Observe reverse assertions",
+            "state": "observed",
+            "durationMs": 50.857,
+            "at": "2026-12-11T21:04:28.470277Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "Commit the reverse rehearsal",
+            "state": "passed",
+            "durationMs": 59.94325,
+            "at": "2026-12-11T21:04:28.479363Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "recovery",
+            "label": "Independently verify the original backup again",
+            "state": "passed",
+            "durationMs": 76.323459,
+            "at": "2026-12-11T21:04:28.566443Z",
+            "checks": [],
+            "detail": "A second fresh database matches the recorded baseline schema and rows."
+          },
+          {
+            "phase": "target-apply",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.455875,
+            "at": "2026-12-11T21:04:28.823697Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.2405,
+            "at": "2026-12-11T21:04:28.832594Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.895792,
+            "at": "2026-12-11T21:04:28.841542Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.755542,
+            "at": "2026-12-11T21:04:28.849271Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.644,
+            "at": "2026-12-11T21:04:28.858535Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-transaction",
+            "label": "Observe target changes before commit",
+            "state": "observed",
+            "durationMs": 55.379167,
+            "at": "2026-12-11T21:04:28.867122Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every minor-unit amount equals the legacy value",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "The forward scripts executed exactly once",
+                "expected": "1",
+                "actual": "1",
+                "passed": true
+              },
+              {
+                "label": "The v2 view exposes all records",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              }
+            ],
+            "detail": "Transaction stamp and schema changes are still uncommitted at this observation."
+          },
+          {
+            "phase": "reconciliation",
+            "label": "Inspect the durable target transaction stamp",
+            "state": "passed",
+            "durationMs": 27.725917,
+            "at": "2026-12-11T21:04:29.948150Z",
+            "checks": [],
+            "detail": "No transaction stamp exists and the target matches its pre-operation state. No SQL was repeated. A new reviewed operation is required for any retry."
+          }
+        ],
+        "forward": {
+          "schemaHash": "8891b00c4599fb9f3084ebd9fd4e132c525523ba968ea3e8454864ebf288a83b",
+          "dataHash": "b4d8a9f537f42f372582012c1fbced6cb6ee0c3dd8c9e243fd4ba6a80a558318",
+          "combined": "4b366e308ae80887ad9096b76bc6412b929728169b08352a96d882dcc84ff0d0",
+          "relations": [
+            {
+              "kind": "view",
+              "name": "order_totals_v2",
+              "rows": 0,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "id": "run_65691ca8336d482984aa001b11074606",
+        "operationId": "op_df1c05369e8d466cbeced92d39393594",
+        "operationKind": "apply",
+        "pack": {
+          "id": "pack_8f9a28771c3442ebb6dd69b83d5fbcdb",
+          "name": "Decimal amounts \u2192 minor units",
+          "summary": "Expand a synthetic order table, backfill exact integer minor units, validate parity and expose a v2 read view while preserving the old amount column. Tests reversal and independent restore.",
+          "revision": 1,
+          "steps": [
+            {
+              "file": "001_expand.sql",
+              "label": "Expand without removing the old amount",
+              "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+              "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;\nUPDATE app.settings SET execution_count = execution_count - 1 WHERE id = 1;"
+            },
+            {
+              "file": "002_backfill.sql",
+              "label": "Backfill exact minor units",
+              "up": "UPDATE app.orders SET amount_minor = (amount * 100)::bigint;",
+              "down": "UPDATE app.orders SET amount_minor = NULL;"
+            },
+            {
+              "file": "003_validate.sql",
+              "label": "Validate parity and require a value",
+              "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+              "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+            },
+            {
+              "file": "004_index.sql",
+              "label": "Create a transactional lookup index",
+              "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+              "down": "DROP INDEX app.orders_status_minor_idx;"
+            },
+            {
+              "file": "005_contract.sql",
+              "label": "Expose the v2 read contract",
+              "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+              "down": "DROP VIEW app.order_totals_v2;"
+            }
+          ],
+          "baselineChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Non-idempotent execution counter is zero",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "0"
+            },
+            {
+              "label": "Every legacy amount is a nonnegative whole cent",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+              "expected": "0"
+            }
+          ],
+          "forwardChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Every minor-unit amount equals the legacy value",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+              "expected": "0"
+            },
+            {
+              "label": "The forward scripts executed exactly once",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "1"
+            },
+            {
+              "label": "The v2 view exposes all records",
+              "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+              "expected": "240"
+            }
+          ]
+        },
+        "packHash": "acce9d8ada4cfbb466976f9a357012f89ed5e0c6dd5136cbc73e231deca53b4d",
+        "phase": "reconciliation",
+        "reason": "No transaction stamp exists and the target matches its pre-operation state. No SQL was repeated. A new reviewed operation is required for any retry.",
+        "restored": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reversed": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reviewNote": "Inspected the native SQL, explicit assertions, exact reversal and independent restore.",
+        "reviewedAt": "2026-12-11T21:04:28.771892Z",
+        "sourceId": "src_925a9159f8414c8a86e127e02db85e0e",
+        "sourceName": "Commit boundary \u2014 before",
+        "state": "not_applied",
+        "version": 30
+      },
+      {
+        "applied": null,
+        "baseline": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "cancellationRequested": false,
+        "createdAt": "2026-12-11T21:04:26.350825Z",
+        "dumpSha256": "d5aa04675b2da3d1d96958566d6e703cad1b3999c1da10932e2f92fa47f40f80",
+        "endedAt": "2026-12-11T21:04:26.760350Z",
+        "events": [
+          {
+            "phase": "baseline",
+            "label": "Observe the exact source snapshot",
+            "state": "observed",
+            "durationMs": 7.81525,
+            "at": "2026-12-11T21:04:26.361734Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Source rows and catalog definitions observed in one repeatable-read snapshot."
+          },
+          {
+            "phase": "backup",
+            "label": "Create application-schema logical backup",
+            "state": "passed",
+            "durationMs": 35.282125,
+            "at": "2026-12-11T21:04:26.403710Z",
+            "checks": [],
+            "detail": "6272 bytes; SHA-256 recorded. Exported snapshot ties the dump to the baseline fingerprint."
+          },
+          {
+            "phase": "restore",
+            "label": "Restore an isolated candidate",
+            "state": "passed",
+            "durationMs": 70.696625,
+            "at": "2026-12-11T21:04:26.481402Z",
+            "checks": [],
+            "detail": "Independent pg_restore completed; schema and data match the baseline."
+          },
+          {
+            "phase": "forward",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.773375,
+            "at": "2026-12-11T21:04:26.496636Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.258792,
+            "at": "2026-12-11T21:04:26.504582Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.927625,
+            "at": "2026-12-11T21:04:26.512428Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.966875,
+            "at": "2026-12-11T21:04:26.520324Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.67025,
+            "at": "2026-12-11T21:04:26.527665Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "Observe forward assertions",
+            "state": "observed",
+            "durationMs": 48.410041,
+            "at": "2026-12-11T21:04:26.537900Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every minor-unit amount equals the legacy value",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "The forward scripts executed exactly once",
+                "expected": "1",
+                "actual": "1",
+                "passed": true
+              },
+              {
+                "label": "The v2 view exposes all records",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "forward",
+            "label": "Commit the forward rehearsal",
+            "state": "passed",
+            "durationMs": 56.28625,
+            "at": "2026-12-11T21:04:26.545777Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.469167,
+            "at": "2026-12-11T21:04:26.558910Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.271834,
+            "at": "2026-12-11T21:04:26.566278Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.342417,
+            "at": "2026-12-11T21:04:26.575016Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.113833,
+            "at": "2026-12-11T21:04:26.583298Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.526875,
+            "at": "2026-12-11T21:04:26.591065Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "Observe reverse assertions",
+            "state": "observed",
+            "durationMs": 46.613625,
+            "at": "2026-12-11T21:04:26.599387Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "Commit the reverse rehearsal",
+            "state": "passed",
+            "durationMs": 53.931625,
+            "at": "2026-12-11T21:04:26.606705Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "recovery",
+            "label": "Independently verify the original backup again",
+            "state": "passed",
+            "durationMs": 70.710958,
+            "at": "2026-12-11T21:04:26.684861Z",
+            "checks": [],
+            "detail": "A second fresh database matches the recorded baseline schema and rows."
+          },
+          {
+            "phase": "review",
+            "label": "Block admission against changed evidence",
+            "state": "blocked",
+            "durationMs": 9.419916,
+            "at": "2026-12-11T21:04:26.814025Z",
+            "checks": [],
+            "detail": "source_changed: The owned target changed after the recorded snapshot. Start a fresh rehearsal."
+          }
+        ],
+        "forward": {
+          "schemaHash": "8891b00c4599fb9f3084ebd9fd4e132c525523ba968ea3e8454864ebf288a83b",
+          "dataHash": "b4d8a9f537f42f372582012c1fbced6cb6ee0c3dd8c9e243fd4ba6a80a558318",
+          "combined": "4b366e308ae80887ad9096b76bc6412b929728169b08352a96d882dcc84ff0d0",
+          "relations": [
+            {
+              "kind": "view",
+              "name": "order_totals_v2",
+              "rows": 0,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "id": "run_f6be131f16c041359bac7b3eba894c6f",
+        "operationId": "",
+        "operationKind": "",
+        "pack": {
+          "id": "pack_8f9a28771c3442ebb6dd69b83d5fbcdb",
+          "name": "Decimal amounts \u2192 minor units",
+          "summary": "Expand a synthetic order table, backfill exact integer minor units, validate parity and expose a v2 read view while preserving the old amount column. Tests reversal and independent restore.",
+          "revision": 1,
+          "steps": [
+            {
+              "file": "001_expand.sql",
+              "label": "Expand without removing the old amount",
+              "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+              "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;\nUPDATE app.settings SET execution_count = execution_count - 1 WHERE id = 1;"
+            },
+            {
+              "file": "002_backfill.sql",
+              "label": "Backfill exact minor units",
+              "up": "UPDATE app.orders SET amount_minor = (amount * 100)::bigint;",
+              "down": "UPDATE app.orders SET amount_minor = NULL;"
+            },
+            {
+              "file": "003_validate.sql",
+              "label": "Validate parity and require a value",
+              "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+              "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+            },
+            {
+              "file": "004_index.sql",
+              "label": "Create a transactional lookup index",
+              "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+              "down": "DROP INDEX app.orders_status_minor_idx;"
+            },
+            {
+              "file": "005_contract.sql",
+              "label": "Expose the v2 read contract",
+              "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+              "down": "DROP VIEW app.order_totals_v2;"
+            }
+          ],
+          "baselineChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Non-idempotent execution counter is zero",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "0"
+            },
+            {
+              "label": "Every legacy amount is a nonnegative whole cent",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+              "expected": "0"
+            }
+          ],
+          "forwardChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Every minor-unit amount equals the legacy value",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+              "expected": "0"
+            },
+            {
+              "label": "The forward scripts executed exactly once",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "1"
+            },
+            {
+              "label": "The v2 view exposes all records",
+              "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+              "expected": "240"
+            }
+          ]
+        },
+        "packHash": "acce9d8ada4cfbb466976f9a357012f89ed5e0c6dd5136cbc73e231deca53b4d",
+        "phase": "review",
+        "reason": "Admission blocked: The owned target changed after the recorded snapshot. Start a fresh rehearsal.",
+        "restored": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reversed": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reviewNote": "",
+        "reviewedAt": "",
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "sourceName": "Native change review",
+        "state": "blocked",
+        "version": 21
+      },
+      {
+        "applied": null,
+        "baseline": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "cancellationRequested": false,
+        "createdAt": "2026-12-11T21:04:26.037497Z",
+        "dumpSha256": "d5aa04675b2da3d1d96958566d6e703cad1b3999c1da10932e2f92fa47f40f80",
+        "endedAt": "2026-12-11T21:04:26.298140Z",
+        "events": [
+          {
+            "phase": "baseline",
+            "label": "Observe the exact source snapshot",
+            "state": "observed",
+            "durationMs": 8.475791,
+            "at": "2026-12-11T21:04:26.049178Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Source rows and catalog definitions observed in one repeatable-read snapshot."
+          },
+          {
+            "phase": "backup",
+            "label": "Create application-schema logical backup",
+            "state": "passed",
+            "durationMs": 35.511625,
+            "at": "2026-12-11T21:04:26.091388Z",
+            "checks": [],
+            "detail": "6272 bytes; SHA-256 recorded. Exported snapshot ties the dump to the baseline fingerprint."
+          },
+          {
+            "phase": "restore",
+            "label": "Restore an isolated candidate",
+            "state": "passed",
+            "durationMs": 64.588792,
+            "at": "2026-12-11T21:04:26.163600Z",
+            "checks": [],
+            "detail": "Independent pg_restore completed; schema and data match the baseline."
+          },
+          {
+            "phase": "forward",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.793583,
+            "at": "2026-12-11T21:04:26.177566Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.338,
+            "at": "2026-12-11T21:04:26.185826Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.897167,
+            "at": "2026-12-11T21:04:26.193711Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 1.079334,
+            "at": "2026-12-11T21:04:26.202347Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.552459,
+            "at": "2026-12-11T21:04:26.209951Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "Observe forward assertions",
+            "state": "observed",
+            "durationMs": 48.026042,
+            "at": "2026-12-11T21:04:26.218888Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every minor-unit amount equals the legacy value",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "The forward scripts executed exactly once",
+                "expected": "1",
+                "actual": "1",
+                "passed": true
+              },
+              {
+                "label": "The v2 view exposes all records",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "forward",
+            "label": "Commit the forward rehearsal",
+            "state": "passed",
+            "durationMs": 55.973375,
+            "at": "2026-12-11T21:04:26.226836Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.424458,
+            "at": "2026-12-11T21:04:26.238922Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.150292,
+            "at": "2026-12-11T21:04:26.245420Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.274584,
+            "at": "2026-12-11T21:04:26.251514Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.118791,
+            "at": "2026-12-11T21:04:26.258615Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.1975,
+            "at": "2026-12-11T21:04:26.265083Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "Observe reverse assertions",
+            "state": "observed",
+            "durationMs": 39.64925,
+            "at": "2026-12-11T21:04:26.272884Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "Roll back the failed rehearsal transaction",
+            "state": "rolled_back",
+            "durationMs": 43.481416,
+            "at": "2026-12-11T21:04:26.276716Z",
+            "checks": [],
+            "detail": "The candidate transaction was rolled back; the owned target was never used for rehearsal SQL."
+          }
+        ],
+        "forward": {
+          "schemaHash": "8891b00c4599fb9f3084ebd9fd4e132c525523ba968ea3e8454864ebf288a83b",
+          "dataHash": "b4d8a9f537f42f372582012c1fbced6cb6ee0c3dd8c9e243fd4ba6a80a558318",
+          "combined": "4b366e308ae80887ad9096b76bc6412b929728169b08352a96d882dcc84ff0d0",
+          "relations": [
+            {
+              "kind": "view",
+              "name": "order_totals_v2",
+              "rows": 0,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "id": "run_259fd0b8e3f64c318f51e2d445a96e94",
+        "operationId": "",
+        "operationKind": "",
+        "pack": {
+          "id": "pack_a3413333132849aa9a7e5cd8e775795f",
+          "name": "Incomplete reversal \u2014 caught by fingerprints",
+          "summary": "The forward SQL is correct, but reversal leaves its execution counter changed. The rollback proof must fail even when selected baseline row counts still match.",
+          "revision": 3,
+          "steps": [
+            {
+              "file": "001_expand.sql",
+              "label": "Expand without removing the old amount",
+              "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+              "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;"
+            },
+            {
+              "file": "002_backfill.sql",
+              "label": "Backfill exact minor units",
+              "up": "UPDATE app.orders SET amount_minor = (amount * 100)::bigint;",
+              "down": "UPDATE app.orders SET amount_minor = NULL;"
+            },
+            {
+              "file": "003_validate.sql",
+              "label": "Validate parity and require a value",
+              "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+              "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+            },
+            {
+              "file": "004_index.sql",
+              "label": "Create a transactional lookup index",
+              "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+              "down": "DROP INDEX app.orders_status_minor_idx;"
+            },
+            {
+              "file": "005_contract.sql",
+              "label": "Expose the v2 read contract",
+              "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+              "down": "DROP VIEW app.order_totals_v2;"
+            }
+          ],
+          "baselineChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Every legacy amount is a nonnegative whole cent",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+              "expected": "0"
+            }
+          ],
+          "forwardChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Every minor-unit amount equals the legacy value",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+              "expected": "0"
+            },
+            {
+              "label": "The forward scripts executed exactly once",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "1"
+            },
+            {
+              "label": "The v2 view exposes all records",
+              "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+              "expected": "240"
+            }
+          ]
+        },
+        "packHash": "37884bd681d7a26bd04a60a8e0d2773668c519b2d0658555dbddd12d920c5abe",
+        "phase": "evidence",
+        "reason": "Reverse SQL did not reproduce the exact baseline schema and data, even if selected assertions passed.",
+        "restored": null,
+        "reversed": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "66c95fe1e847c2ef5fd1d0687fd6b8638b77dffe61ded9ecda75db5cccf6f925",
+          "combined": "2b3d00730c1a264190531e092512ffc0eabaea0fe9b53789dd028f9a98fa4938",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reviewNote": "",
+        "reviewedAt": "",
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "sourceName": "Native change review",
+        "state": "failed",
+        "version": 19
+      },
+      {
+        "applied": null,
+        "baseline": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "cancellationRequested": false,
+        "createdAt": "2026-12-11T21:04:25.840277Z",
+        "dumpSha256": "361a89a9ecbef19b380556bf386b4003766c78897d399e223ece63ee47a47f67",
+        "endedAt": "2026-12-11T21:04:26.022274Z",
+        "events": [
+          {
+            "phase": "baseline",
+            "label": "Observe the exact source snapshot",
+            "state": "observed",
+            "durationMs": 7.569917,
+            "at": "2026-12-11T21:04:25.851028Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Source rows and catalog definitions observed in one repeatable-read snapshot."
+          },
+          {
+            "phase": "backup",
+            "label": "Create application-schema logical backup",
+            "state": "passed",
+            "durationMs": 33.038125,
+            "at": "2026-12-11T21:04:25.890498Z",
+            "checks": [],
+            "detail": "6272 bytes; SHA-256 recorded. Exported snapshot ties the dump to the baseline fingerprint."
+          },
+          {
+            "phase": "restore",
+            "label": "Restore an isolated candidate",
+            "state": "passed",
+            "durationMs": 67.861708,
+            "at": "2026-12-11T21:04:25.967596Z",
+            "checks": [],
+            "detail": "Independent pg_restore completed; schema and data match the baseline."
+          },
+          {
+            "phase": "forward",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.7675,
+            "at": "2026-12-11T21:04:25.981441Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.345959,
+            "at": "2026-12-11T21:04:25.989503Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "failed",
+            "durationMs": 1.228417,
+            "at": "2026-12-11T21:04:25.996972Z",
+            "checks": [],
+            "detail": "PostgreSQL stopped the transaction (SQLSTATE 23514). Inspect the last executed file and assertions; the local target outcome is never guessed."
+          },
+          {
+            "phase": "forward",
+            "label": "Roll back the failed rehearsal transaction",
+            "state": "rolled_back",
+            "durationMs": 25.556541,
+            "at": "2026-12-11T21:04:26.000319Z",
+            "checks": [],
+            "detail": "The candidate transaction was rolled back; the owned target was never used for rehearsal SQL."
+          }
+        ],
+        "forward": null,
+        "id": "run_709d6bf924de476b88d85492623e076b",
+        "operationId": "",
+        "operationKind": "",
+        "pack": {
+          "id": "pack_819c8eca40cb437dbf23c2364ffa6509",
+          "name": "Incorrect backfill \u2014 caught by data parity",
+          "summary": "A deliberately incorrect trusted example rounds every value down to whole dollars. The rehearsal must reject it and preserve the original target.",
+          "revision": 1,
+          "steps": [
+            {
+              "file": "001_expand.sql",
+              "label": "Expand without removing the old amount",
+              "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+              "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;\nUPDATE app.settings SET execution_count = execution_count - 1 WHERE id = 1;"
+            },
+            {
+              "file": "002_backfill.sql",
+              "label": "Backfill exact minor units",
+              "up": "UPDATE app.orders SET amount_minor = trunc(amount) * 100;",
+              "down": "UPDATE app.orders SET amount_minor = NULL;"
+            },
+            {
+              "file": "003_validate.sql",
+              "label": "Validate parity and require a value",
+              "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+              "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+            },
+            {
+              "file": "004_index.sql",
+              "label": "Create a transactional lookup index",
+              "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+              "down": "DROP INDEX app.orders_status_minor_idx;"
+            },
+            {
+              "file": "005_contract.sql",
+              "label": "Expose the v2 read contract",
+              "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+              "down": "DROP VIEW app.order_totals_v2;"
+            }
+          ],
+          "baselineChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Non-idempotent execution counter is zero",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "0"
+            },
+            {
+              "label": "Every legacy amount is a nonnegative whole cent",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+              "expected": "0"
+            }
+          ],
+          "forwardChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Every minor-unit amount equals the legacy value",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+              "expected": "0"
+            },
+            {
+              "label": "The forward scripts executed exactly once",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "1"
+            },
+            {
+              "label": "The v2 view exposes all records",
+              "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+              "expected": "240"
+            }
+          ]
+        },
+        "packHash": "d1a248b67cb7dc216af43c0d9251e0ea91a12707fb46212a83ae90053442cafc",
+        "phase": "evidence",
+        "reason": "PostgreSQL stopped the transaction (SQLSTATE 23514). Inspect the last executed file and assertions; the local target outcome is never guessed.",
+        "restored": null,
+        "reversed": null,
+        "reviewNote": "",
+        "reviewedAt": "",
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "sourceName": "Native change review",
+        "state": "failed",
+        "version": 9
+      },
+      {
+        "applied": {
+          "schemaHash": "8891b00c4599fb9f3084ebd9fd4e132c525523ba968ea3e8454864ebf288a83b",
+          "dataHash": "b4d8a9f537f42f372582012c1fbced6cb6ee0c3dd8c9e243fd4ba6a80a558318",
+          "combined": "4b366e308ae80887ad9096b76bc6412b929728169b08352a96d882dcc84ff0d0",
+          "relations": [
+            {
+              "kind": "view",
+              "name": "order_totals_v2",
+              "rows": 0,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "baseline": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "cancellationRequested": false,
+        "createdAt": "2026-12-11T21:04:24.916671Z",
+        "dumpSha256": "f2be6a01dc6a5f76e7c09bef22e2a9837fd279a0f63cb34d52ec4a15ca9aee2e",
+        "endedAt": "2026-12-11T21:04:25.806562Z",
+        "events": [
+          {
+            "phase": "baseline",
+            "label": "Observe the exact source snapshot",
+            "state": "observed",
+            "durationMs": 9.726417,
+            "at": "2026-12-11T21:04:24.932805Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Source rows and catalog definitions observed in one repeatable-read snapshot."
+          },
+          {
+            "phase": "backup",
+            "label": "Create application-schema logical backup",
+            "state": "passed",
+            "durationMs": 34.197834,
+            "at": "2026-12-11T21:04:24.976780Z",
+            "checks": [],
+            "detail": "6249 bytes; SHA-256 recorded. Exported snapshot ties the dump to the baseline fingerprint."
+          },
+          {
+            "phase": "restore",
+            "label": "Restore an isolated candidate",
+            "state": "passed",
+            "durationMs": 73.704417,
+            "at": "2026-12-11T21:04:25.059787Z",
+            "checks": [],
+            "detail": "Independent pg_restore completed; schema and data match the baseline."
+          },
+          {
+            "phase": "forward",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.791333,
+            "at": "2026-12-11T21:04:25.075949Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.2745,
+            "at": "2026-12-11T21:04:25.084522Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 1.075541,
+            "at": "2026-12-11T21:04:25.093212Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 1.234458,
+            "at": "2026-12-11T21:04:25.102352Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.641417,
+            "at": "2026-12-11T21:04:25.111602Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "forward",
+            "label": "Observe forward assertions",
+            "state": "observed",
+            "durationMs": 53.992167,
+            "at": "2026-12-11T21:04:25.122441Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every minor-unit amount equals the legacy value",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "The forward scripts executed exactly once",
+                "expected": "1",
+                "actual": "1",
+                "passed": true
+              },
+              {
+                "label": "The v2 view exposes all records",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "forward",
+            "label": "Commit the forward rehearsal",
+            "state": "passed",
+            "durationMs": 62.576292,
+            "at": "2026-12-11T21:04:25.131025Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.527625,
+            "at": "2026-12-11T21:04:25.147203Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.236,
+            "at": "2026-12-11T21:04:25.155885Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.384,
+            "at": "2026-12-11T21:04:25.164698Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.218667,
+            "at": "2026-12-11T21:04:25.173766Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.5085,
+            "at": "2026-12-11T21:04:25.182260Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "reverse",
+            "label": "Observe reverse assertions",
+            "state": "observed",
+            "durationMs": 51.330375,
+            "at": "2026-12-11T21:04:25.190720Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Assertions and fingerprints were observed inside the still-open transaction."
+          },
+          {
+            "phase": "reverse",
+            "label": "Commit the reverse rehearsal",
+            "state": "passed",
+            "durationMs": 60.006667,
+            "at": "2026-12-11T21:04:25.199397Z",
+            "checks": [],
+            "detail": "All scripts and explicit assertions completed in one PostgreSQL transaction."
+          },
+          {
+            "phase": "recovery",
+            "label": "Independently verify the original backup again",
+            "state": "passed",
+            "durationMs": 77.862458,
+            "at": "2026-12-11T21:04:25.284870Z",
+            "checks": [],
+            "detail": "A second fresh database matches the recorded baseline schema and rows."
+          },
+          {
+            "phase": "target-apply",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.550125,
+            "at": "2026-12-11T21:04:25.653200Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.197584,
+            "at": "2026-12-11T21:04:25.662067Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.895292,
+            "at": "2026-12-11T21:04:25.670344Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.775584,
+            "at": "2026-12-11T21:04:25.678214Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-apply",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.561334,
+            "at": "2026-12-11T21:04:25.685311Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-transaction",
+            "label": "Observe target changes before commit",
+            "state": "observed",
+            "durationMs": 52.04975,
+            "at": "2026-12-11T21:04:25.692735Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Every minor-unit amount equals the legacy value",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "The forward scripts executed exactly once",
+                "expected": "1",
+                "actual": "1",
+                "passed": true
+              },
+              {
+                "label": "The v2 view exposes all records",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              }
+            ],
+            "detail": "Transaction stamp and schema changes are still uncommitted at this observation."
+          },
+          {
+            "phase": "target-transaction",
+            "label": "Acknowledge the committed target transaction",
+            "state": "passed",
+            "durationMs": 56.462125,
+            "at": "2026-12-11T21:04:25.697147Z",
+            "checks": [],
+            "detail": "Durable operation op_0fe3b38aa09149569069344dfbc6a931; acknowledgement received."
+          },
+          {
+            "phase": "target-reverse",
+            "label": "005_contract.sql \u00b7 Expose the v2 read contract",
+            "state": "executed",
+            "durationMs": 0.367209,
+            "at": "2026-12-11T21:04:25.764491Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-reverse",
+            "label": "004_index.sql \u00b7 Create a transactional lookup index",
+            "state": "executed",
+            "durationMs": 0.177917,
+            "at": "2026-12-11T21:04:25.772272Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-reverse",
+            "label": "003_validate.sql \u00b7 Validate parity and require a value",
+            "state": "executed",
+            "durationMs": 0.281125,
+            "at": "2026-12-11T21:04:25.779994Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-reverse",
+            "label": "002_backfill.sql \u00b7 Backfill exact minor units",
+            "state": "executed",
+            "durationMs": 1.056417,
+            "at": "2026-12-11T21:04:25.788233Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-reverse",
+            "label": "001_expand.sql \u00b7 Expand without removing the old amount",
+            "state": "executed",
+            "durationMs": 0.422958,
+            "at": "2026-12-11T21:04:25.795722Z",
+            "checks": [],
+            "detail": "Executed inside the open transaction; the transaction outcome is recorded separately."
+          },
+          {
+            "phase": "target-transaction",
+            "label": "Observe target changes before commit",
+            "state": "observed",
+            "durationMs": 50.262458,
+            "at": "2026-12-11T21:04:25.802218Z",
+            "checks": [
+              {
+                "label": "All 240 synthetic orders remain",
+                "expected": "240",
+                "actual": "240",
+                "passed": true
+              },
+              {
+                "label": "Non-idempotent execution counter is zero",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "label": "Every legacy amount is a nonnegative whole cent",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              }
+            ],
+            "detail": "Transaction stamp and schema changes are still uncommitted at this observation."
+          },
+          {
+            "phase": "target-transaction",
+            "label": "Acknowledge the committed target transaction",
+            "state": "passed",
+            "durationMs": 54.619541,
+            "at": "2026-12-11T21:04:25.806574Z",
+            "checks": [],
+            "detail": "Durable operation op_0a924af5542947e180cf86ee7b1ccf79; acknowledgement received."
+          }
+        ],
+        "forward": {
+          "schemaHash": "8891b00c4599fb9f3084ebd9fd4e132c525523ba968ea3e8454864ebf288a83b",
+          "dataHash": "b4d8a9f537f42f372582012c1fbced6cb6ee0c3dd8c9e243fd4ba6a80a558318",
+          "combined": "4b366e308ae80887ad9096b76bc6412b929728169b08352a96d882dcc84ff0d0",
+          "relations": [
+            {
+              "kind": "view",
+              "name": "order_totals_v2",
+              "rows": 0,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": false
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": false
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount_minor",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "id": "run_6bf72d1c71f140e599d42c92635ad31e",
+        "operationId": "op_0a924af5542947e180cf86ee7b1ccf79",
+        "operationKind": "reverse",
+        "pack": {
+          "id": "pack_8f9a28771c3442ebb6dd69b83d5fbcdb",
+          "name": "Decimal amounts \u2192 minor units",
+          "summary": "Expand a synthetic order table, backfill exact integer minor units, validate parity and expose a v2 read view while preserving the old amount column. Tests reversal and independent restore.",
+          "revision": 1,
+          "steps": [
+            {
+              "file": "001_expand.sql",
+              "label": "Expand without removing the old amount",
+              "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+              "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;\nUPDATE app.settings SET execution_count = execution_count - 1 WHERE id = 1;"
+            },
+            {
+              "file": "002_backfill.sql",
+              "label": "Backfill exact minor units",
+              "up": "UPDATE app.orders SET amount_minor = (amount * 100)::bigint;",
+              "down": "UPDATE app.orders SET amount_minor = NULL;"
+            },
+            {
+              "file": "003_validate.sql",
+              "label": "Validate parity and require a value",
+              "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+              "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+            },
+            {
+              "file": "004_index.sql",
+              "label": "Create a transactional lookup index",
+              "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+              "down": "DROP INDEX app.orders_status_minor_idx;"
+            },
+            {
+              "file": "005_contract.sql",
+              "label": "Expose the v2 read contract",
+              "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+              "down": "DROP VIEW app.order_totals_v2;"
+            }
+          ],
+          "baselineChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Non-idempotent execution counter is zero",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "0"
+            },
+            {
+              "label": "Every legacy amount is a nonnegative whole cent",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+              "expected": "0"
+            }
+          ],
+          "forwardChecks": [
+            {
+              "label": "All 240 synthetic orders remain",
+              "sql": "SELECT count(*)::text FROM app.orders",
+              "expected": "240"
+            },
+            {
+              "label": "Every minor-unit amount equals the legacy value",
+              "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+              "expected": "0"
+            },
+            {
+              "label": "The forward scripts executed exactly once",
+              "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+              "expected": "1"
+            },
+            {
+              "label": "The v2 view exposes all records",
+              "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+              "expected": "240"
+            }
+          ]
+        },
+        "packHash": "acce9d8ada4cfbb466976f9a357012f89ed5e0c6dd5136cbc73e231deca53b4d",
+        "phase": "evidence",
+        "reason": "The owned target now matches the original baseline; the reversal stamp was committed.",
+        "restored": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reversed": {
+          "schemaHash": "0ad24ab6ac89c7773b07daa408a68c397b151ae3216462ce7e9bafedc378e273",
+          "dataHash": "4a831aedb1ed4aa29132bfdba4cf07eebad21f0cbf6bd87d23495aa176562067",
+          "combined": "df532ac53f216b96c6e07c46d996878bbd9f437a475bd2d616e9deaba01b8d6b",
+          "relations": [
+            {
+              "kind": "table",
+              "name": "orders",
+              "rows": 240,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "bigint",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "reference",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "currency",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "amount",
+                  "type": "numeric(12,2)",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "status",
+                  "type": "text",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "created_on",
+                  "type": "date",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "name": "settings",
+              "rows": 1,
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                },
+                {
+                  "name": "execution_count",
+                  "type": "integer",
+                  "default": "",
+                  "notNull": true
+                }
+              ]
+            }
+          ],
+          "rows": 241
+        },
+        "reviewNote": "Inspected the native SQL, explicit assertions, exact reversal and independent restore.",
+        "reviewedAt": "2026-12-11T21:04:25.574814Z",
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "sourceName": "Native change review",
+        "state": "reverted",
+        "version": 37
+      }
+    ],
+    "audit": [
+      {
+        "sourceId": "src_d752586a34b24ebd82c94ae10484dd4d",
+        "at": "2026-12-11 23:04:32.710446+02",
+        "note": "run_7a458e407105428caa79a188bdeb8f9b op_71a78bbe41da4f1ba96d10e81173b0ef: applied",
+        "action": "reconciled"
+      },
+      {
+        "sourceId": "src_d752586a34b24ebd82c94ae10484dd4d",
+        "at": "2026-12-11 23:04:31.611435+02",
+        "note": "run_7a458e407105428caa79a188bdeb8f9b op_71a78bbe41da4f1ba96d10e81173b0ef",
+        "action": "apply_requested"
+      },
+      {
+        "sourceId": "src_d752586a34b24ebd82c94ae10484dd4d",
+        "at": "2026-12-11 23:04:31.57832+02",
+        "note": "run_7a458e407105428caa79a188bdeb8f9b: Inspected the native SQL, explicit assertions, exact reversal and independent restore.",
+        "action": "approved"
+      },
+      {
+        "sourceId": "src_d752586a34b24ebd82c94ae10484dd4d",
+        "at": "2026-12-11 23:04:31.016688+02",
+        "note": "Original synthetic application schema created in an owned local database.",
+        "action": "target_created"
+      },
+      {
+        "sourceId": "src_925a9159f8414c8a86e127e02db85e0e",
+        "at": "2026-12-11 23:04:29.959057+02",
+        "note": "run_65691ca8336d482984aa001b11074606 op_df1c05369e8d466cbeced92d39393594: not_applied",
+        "action": "reconciled"
+      },
+      {
+        "sourceId": "src_925a9159f8414c8a86e127e02db85e0e",
+        "at": "2026-12-11 23:04:28.811157+02",
+        "note": "run_65691ca8336d482984aa001b11074606 op_df1c05369e8d466cbeced92d39393594",
+        "action": "apply_requested"
+      },
+      {
+        "sourceId": "src_925a9159f8414c8a86e127e02db85e0e",
+        "at": "2026-12-11 23:04:28.77858+02",
+        "note": "run_65691ca8336d482984aa001b11074606: Inspected the native SQL, explicit assertions, exact reversal and independent restore.",
+        "action": "approved"
+      },
+      {
+        "sourceId": "src_925a9159f8414c8a86e127e02db85e0e",
+        "at": "2026-12-11 23:04:28.152351+02",
+        "note": "Original synthetic application schema created in an owned local database.",
+        "action": "target_created"
+      },
+      {
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "at": "2026-12-11 23:04:26.817597+02",
+        "note": "run_f6be131f16c041359bac7b3eba894c6f source_changed",
+        "action": "admission_blocked"
+      },
+      {
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "at": "2026-12-11 23:04:26.789546+02",
+        "note": "A real synthetic cent change invalidates the earlier source snapshot.",
+        "action": "synthetic_data_change"
+      },
+      {
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "at": "2026-12-11 23:04:25.810696+02",
+        "note": "run_6bf72d1c71f140e599d42c92635ad31e op_0a924af5542947e180cf86ee7b1ccf79",
+        "action": "reverted"
+      },
+      {
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "at": "2026-12-11 23:04:25.75171+02",
+        "note": "run_6bf72d1c71f140e599d42c92635ad31e op_0a924af5542947e180cf86ee7b1ccf79: The owned target still matches its recorded applied fingerprint.",
+        "action": "reversal_requested"
+      },
+      {
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "at": "2026-12-11 23:04:25.701498+02",
+        "note": "run_6bf72d1c71f140e599d42c92635ad31e op_0fe3b38aa09149569069344dfbc6a931",
+        "action": "applied"
+      },
+      {
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "at": "2026-12-11 23:04:25.640047+02",
+        "note": "run_6bf72d1c71f140e599d42c92635ad31e op_0fe3b38aa09149569069344dfbc6a931",
+        "action": "apply_requested"
+      },
+      {
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "at": "2026-12-11 23:04:25.581474+02",
+        "note": "run_6bf72d1c71f140e599d42c92635ad31e: Inspected the native SQL, explicit assertions, exact reversal and independent restore.",
+        "action": "approved"
+      },
+      {
+        "sourceId": "src_03dc3509b8d541438a8bb14c807bb014",
+        "at": "2026-12-11 23:04:24.88509+02",
+        "note": "Original synthetic application schema created in an owned local database.",
+        "action": "target_created"
+      }
+    ],
+    "sources": [
+      {
+        "scope": "Owned local synthetic target",
+        "createdAt": "2026-12-11T21:04:31.005108Z",
+        "name": "Commit boundary \u2014 after",
+        "id": "src_d752586a34b24ebd82c94ae10484dd4d"
+      },
+      {
+        "scope": "Owned local synthetic target",
+        "createdAt": "2026-12-11T21:04:24.878141Z",
+        "name": "Native change review",
+        "id": "src_03dc3509b8d541438a8bb14c807bb014"
+      },
+      {
+        "scope": "Owned local synthetic target",
+        "createdAt": "2026-12-11T21:04:28.140337Z",
+        "name": "Commit boundary \u2014 before",
+        "id": "src_925a9159f8414c8a86e127e02db85e0e"
+      }
+    ],
+    "packs": [
+      {
+        "id": "pack_8f9a28771c3442ebb6dd69b83d5fbcdb",
+        "name": "Decimal amounts \u2192 minor units",
+        "summary": "Expand a synthetic order table, backfill exact integer minor units, validate parity and expose a v2 read view while preserving the old amount column. Tests reversal and independent restore.",
+        "revision": 1,
+        "steps": [
+          {
+            "file": "001_expand.sql",
+            "label": "Expand without removing the old amount",
+            "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+            "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;\nUPDATE app.settings SET execution_count = execution_count - 1 WHERE id = 1;"
+          },
+          {
+            "file": "002_backfill.sql",
+            "label": "Backfill exact minor units",
+            "up": "UPDATE app.orders SET amount_minor = (amount * 100)::bigint;",
+            "down": "UPDATE app.orders SET amount_minor = NULL;"
+          },
+          {
+            "file": "003_validate.sql",
+            "label": "Validate parity and require a value",
+            "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+            "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+          },
+          {
+            "file": "004_index.sql",
+            "label": "Create a transactional lookup index",
+            "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+            "down": "DROP INDEX app.orders_status_minor_idx;"
+          },
+          {
+            "file": "005_contract.sql",
+            "label": "Expose the v2 read contract",
+            "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+            "down": "DROP VIEW app.order_totals_v2;"
+          }
+        ],
+        "baselineChecks": [
+          {
+            "label": "All 240 synthetic orders remain",
+            "sql": "SELECT count(*)::text FROM app.orders",
+            "expected": "240"
+          },
+          {
+            "label": "Non-idempotent execution counter is zero",
+            "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+            "expected": "0"
+          },
+          {
+            "label": "Every legacy amount is a nonnegative whole cent",
+            "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+            "expected": "0"
+          }
+        ],
+        "forwardChecks": [
+          {
+            "label": "All 240 synthetic orders remain",
+            "sql": "SELECT count(*)::text FROM app.orders",
+            "expected": "240"
+          },
+          {
+            "label": "Every minor-unit amount equals the legacy value",
+            "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+            "expected": "0"
+          },
+          {
+            "label": "The forward scripts executed exactly once",
+            "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+            "expected": "1"
+          },
+          {
+            "label": "The v2 view exposes all records",
+            "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+            "expected": "240"
+          }
+        ]
+      },
+      {
+        "id": "pack_a3413333132849aa9a7e5cd8e775795f",
+        "name": "Incomplete reversal \u2014 caught by fingerprints",
+        "summary": "The forward SQL is correct, but reversal leaves its execution counter changed. The rollback proof must fail even when selected baseline row counts still match.",
+        "revision": 3,
+        "steps": [
+          {
+            "file": "001_expand.sql",
+            "label": "Expand without removing the old amount",
+            "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+            "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;"
+          },
+          {
+            "file": "002_backfill.sql",
+            "label": "Backfill exact minor units",
+            "up": "UPDATE app.orders SET amount_minor = (amount * 100)::bigint;",
+            "down": "UPDATE app.orders SET amount_minor = NULL;"
+          },
+          {
+            "file": "003_validate.sql",
+            "label": "Validate parity and require a value",
+            "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+            "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+          },
+          {
+            "file": "004_index.sql",
+            "label": "Create a transactional lookup index",
+            "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+            "down": "DROP INDEX app.orders_status_minor_idx;"
+          },
+          {
+            "file": "005_contract.sql",
+            "label": "Expose the v2 read contract",
+            "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+            "down": "DROP VIEW app.order_totals_v2;"
+          }
+        ],
+        "baselineChecks": [
+          {
+            "label": "All 240 synthetic orders remain",
+            "sql": "SELECT count(*)::text FROM app.orders",
+            "expected": "240"
+          },
+          {
+            "label": "Every legacy amount is a nonnegative whole cent",
+            "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+            "expected": "0"
+          }
+        ],
+        "forwardChecks": [
+          {
+            "label": "All 240 synthetic orders remain",
+            "sql": "SELECT count(*)::text FROM app.orders",
+            "expected": "240"
+          },
+          {
+            "label": "Every minor-unit amount equals the legacy value",
+            "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+            "expected": "0"
+          },
+          {
+            "label": "The forward scripts executed exactly once",
+            "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+            "expected": "1"
+          },
+          {
+            "label": "The v2 view exposes all records",
+            "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+            "expected": "240"
+          }
+        ]
+      },
+      {
+        "id": "pack_819c8eca40cb437dbf23c2364ffa6509",
+        "name": "Incorrect backfill \u2014 caught by data parity",
+        "summary": "A deliberately incorrect trusted example rounds every value down to whole dollars. The rehearsal must reject it and preserve the original target.",
+        "revision": 1,
+        "steps": [
+          {
+            "file": "001_expand.sql",
+            "label": "Expand without removing the old amount",
+            "up": "ALTER TABLE app.orders ADD COLUMN amount_minor bigint;\nUPDATE app.settings SET execution_count = execution_count + 1 WHERE id = 1;",
+            "down": "ALTER TABLE app.orders DROP COLUMN amount_minor;\nUPDATE app.settings SET execution_count = execution_count - 1 WHERE id = 1;"
+          },
+          {
+            "file": "002_backfill.sql",
+            "label": "Backfill exact minor units",
+            "up": "UPDATE app.orders SET amount_minor = trunc(amount) * 100;",
+            "down": "UPDATE app.orders SET amount_minor = NULL;"
+          },
+          {
+            "file": "003_validate.sql",
+            "label": "Validate parity and require a value",
+            "up": "ALTER TABLE app.orders ADD CONSTRAINT orders_minor_parity CHECK (amount_minor = amount * 100) NOT VALID;\nALTER TABLE app.orders VALIDATE CONSTRAINT orders_minor_parity;\nALTER TABLE app.orders ALTER COLUMN amount_minor SET NOT NULL;",
+            "down": "ALTER TABLE app.orders ALTER COLUMN amount_minor DROP NOT NULL;\nALTER TABLE app.orders DROP CONSTRAINT orders_minor_parity;"
+          },
+          {
+            "file": "004_index.sql",
+            "label": "Create a transactional lookup index",
+            "up": "CREATE INDEX orders_status_minor_idx ON app.orders(status, amount_minor);",
+            "down": "DROP INDEX app.orders_status_minor_idx;"
+          },
+          {
+            "file": "005_contract.sql",
+            "label": "Expose the v2 read contract",
+            "up": "CREATE VIEW app.order_totals_v2 AS SELECT id, reference, currency, amount_minor, status FROM app.orders;",
+            "down": "DROP VIEW app.order_totals_v2;"
+          }
+        ],
+        "baselineChecks": [
+          {
+            "label": "All 240 synthetic orders remain",
+            "sql": "SELECT count(*)::text FROM app.orders",
+            "expected": "240"
+          },
+          {
+            "label": "Non-idempotent execution counter is zero",
+            "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+            "expected": "0"
+          },
+          {
+            "label": "Every legacy amount is a nonnegative whole cent",
+            "sql": "SELECT count(*)::text FROM app.orders WHERE amount<0 OR amount*100 <> trunc(amount*100)",
+            "expected": "0"
+          }
+        ],
+        "forwardChecks": [
+          {
+            "label": "All 240 synthetic orders remain",
+            "sql": "SELECT count(*)::text FROM app.orders",
+            "expected": "240"
+          },
+          {
+            "label": "Every minor-unit amount equals the legacy value",
+            "sql": "SELECT count(*)::text FROM app.orders WHERE amount_minor IS NULL OR amount_minor <> amount*100",
+            "expected": "0"
+          },
+          {
+            "label": "The forward scripts executed exactly once",
+            "sql": "SELECT execution_count::text FROM app.settings WHERE id=1",
+            "expected": "1"
+          },
+          {
+            "label": "The v2 view exposes all records",
+            "sql": "SELECT count(*)::text FROM app.order_totals_v2",
+            "expected": "240"
+          }
+        ]
+      }
+    ]
+  },
+  "defaultSourceId": "src_d752586a34b24ebd82c94ae10484dd4d",
+  "defaultRunId": "run_7a458e407105428caa79a188bdeb8f9b",
+  "curation": {
+    "readOnly": true,
+    "scope": "Only original synthetic targets, trusted original SQL and actual native PostgreSQL outcomes. No customer data or production credentials."
+  }
+}
