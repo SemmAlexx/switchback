@@ -15,7 +15,7 @@ The final proof is in `NATIVE_VERIFICATION.json`. `showcase/` contains only six 
 
 ## Interface
 
-The `PostgreSQL and browser checks` workflow runs 17 Playwright scenarios against the actual built Java service and real PostgreSQL plus the separate static viewer. It exercises local review/apply/reverse, failure/drift/edit/import/cancellation flows, actual HTTP downloads and hashes, boundary rejection, history/schema views and three views at four screen widths. Chromium's sandbox is enabled. GitHub Actions is the source of truth for the current automated result; local native UI review is recorded separately.
+The `PostgreSQL and browser checks` workflow runs 17 Playwright scenarios against the actual built Java service and real PostgreSQL plus the separate static viewer. It exercises local review/apply/reverse, failure/drift/edit/import/cancellation flows, actual HTTP downloads and hashes, boundary rejection, history/schema views and three views at four screen widths. Chromium's sandbox is enabled. GitHub Actions is the source of truth for the current automated result; local native UI review is recorded separately. Native review also passed 24 view/width checks: twelve with an applied receipt and twelve with a real rehearsal and an 80-character target label. The recorded results are in `RESPONSIVE_VERIFICATION.json` and `LONG_NAME_VERIFICATION.json`.
 
 ## Public/private boundary
 

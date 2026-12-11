@@ -1,0 +1,101 @@
+{
+  "targetLabelLength": 80,
+  "checks": [
+    {
+      "width": 360,
+      "height": 800,
+      "view": "01 Change set",
+      "client": 360,
+      "scroll": 360,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "02 Rehearsal",
+      "client": 360,
+      "scroll": 360,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "03 Evidence",
+      "client": 360,
+      "scroll": 360,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "01 Change set",
+      "client": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "02 Rehearsal",
+      "client": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "03 Evidence",
+      "client": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "01 Change set",
+      "client": 768,
+      "scroll": 768,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "02 Rehearsal",
+      "client": 768,
+      "scroll": 768,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "03 Evidence",
+      "client": 768,
+      "scroll": 768,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "view": "01 Change set",
+      "client": 1440,
+      "scroll": 1440,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "view": "02 Rehearsal",
+      "client": 1440,
+      "scroll": 1440,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "view": "03 Evidence",
+      "client": 1440,
+      "scroll": 1440,
+      "pass": true
+    }
+  ]
+}

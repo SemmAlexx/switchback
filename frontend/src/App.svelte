@@ -237,7 +237,7 @@
   }
   function edit() {
     if (pack) {
-      draft = structuredClone(pack);
+      draft = JSON.parse(JSON.stringify(pack)) as Pack;
       editing = true;
       sqlSide = "up";
       error = "";

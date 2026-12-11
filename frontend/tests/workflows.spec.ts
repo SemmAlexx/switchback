@@ -392,7 +392,7 @@ test("all three views fit four widths with an eighty-character target label", as
     .click();
   await page
     .getByLabel("Target label", { exact: true })
-    .fill("Target " + "long_name_".repeat(7).slice(0, 73));
+    .fill("Target " + "long_name_".repeat(8).slice(0, 73));
   await page
     .getByRole("button", { name: "Create owned target ↗", exact: true })
     .click();
