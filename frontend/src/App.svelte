@@ -340,7 +340,9 @@
     <span>
       Actual PostgreSQL rehearsal records · Read-only viewer · No database runs
       on this website
-    </span><a href="https://github.com/SemmAlexx/switchback#run-locally">
+    </span><a
+      href="https://github.com/SemmAlexx/switchback/blob/main/docs/LOCAL_SETUP.md"
+    >
       Run the complete workbench ↗
     </a>
   </div>{/if}

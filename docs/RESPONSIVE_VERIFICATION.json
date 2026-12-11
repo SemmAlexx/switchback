@@ -1,0 +1,113 @@
+{
+  "checks": [
+    {
+      "width": 375,
+      "height": 812,
+      "view": "01 Change set",
+      "heading": "Review the change before the change.",
+      "scroll": 375,
+      "documentWidth": 375,
+      "passed": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "view": "02 Rehearsal",
+      "heading": "Prove the way forward. And back.",
+      "scroll": 375,
+      "documentWidth": 375,
+      "passed": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "view": "03 Evidence",
+      "heading": "A decision tied to exact evidence.",
+      "scroll": 375,
+      "documentWidth": 375,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "01 Change set",
+      "heading": "Review the change before the change.",
+      "scroll": 768,
+      "documentWidth": 768,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "02 Rehearsal",
+      "heading": "Prove the way forward. And back.",
+      "scroll": 768,
+      "documentWidth": 768,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "03 Evidence",
+      "heading": "A decision tied to exact evidence.",
+      "scroll": 768,
+      "documentWidth": 768,
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "01 Change set",
+      "heading": "Review the change before the change.",
+      "scroll": 1280,
+      "documentWidth": 1280,
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "02 Rehearsal",
+      "heading": "Prove the way forward. And back.",
+      "scroll": 1280,
+      "documentWidth": 1280,
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "03 Evidence",
+      "heading": "A decision tied to exact evidence.",
+      "scroll": 1280,
+      "documentWidth": 1280,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "view": "01 Change set",
+      "heading": "Review the change before the change.",
+      "scroll": 1440,
+      "documentWidth": 1440,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "view": "02 Rehearsal",
+      "heading": "Prove the way forward. And back.",
+      "scroll": 1440,
+      "documentWidth": 1440,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "view": "03 Evidence",
+      "heading": "A decision tied to exact evidence.",
+      "scroll": 1440,
+      "documentWidth": 1440,
+      "passed": true
+    }
+  ],
+  "note": "Actual local UI with an applied PostgreSQL receipt. Layout width measured from document; 12 view/width checks."
+}
